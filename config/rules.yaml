@@ -1,0 +1,35 @@
+# Every threshold here should be justifiable in the decision log.
+# NOTE ON $0 / negative amounts: TLC fare fields can legitimately be 0 (e.g. certain
+# disputed/voided trips) and CAN be negative in the raw files -- these represent
+# refunds/reversals in some vendor feeds, not necessarily "bad data". We do NOT
+# blanket-drop negative fares; we flag and separately branch them. See decision log.
+
+trip_distance:
+  min_miles: 0            # 0 is allowed (e.g. cancelled-but-metered trips); negative is not
+  max_miles: 100           # NYC-area yellow cab trips beyond this are implausible, not impossible
+
+trip_duration:
+  min_seconds: 1            # dropoff == pickup or before it is temporally impossible
+  max_hours: 6              # generous upper bound before we call a trip implausible
+
+passenger_count:
+  min: 0                     # 0 occurs in real feeds (data entry blank), not dropped outright
+  max: 8                      # max legal yellow-cab capacity is well below this; generous cap
+
+fare_amount:
+  min: 0                      # negative fares are flagged, not silently dropped
+  max: 2000                    # implausible upper bound for a single trip
+
+speed_mph:
+  max: 100                     # avg speed above this over the whole trip is implausible
+
+payment_type_voided: [6]         # documented in TLC dict as "Voided trip" -- kept, flagged not dropped
+
+duplicate_key_columns:
+  - VendorID
+  - pickup_datetime
+  - dropoff_datetime
+  - PULocationID
+  - DOLocationID
+  - trip_distance
+  - fare_amount

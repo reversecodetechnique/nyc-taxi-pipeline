@@ -1,0 +1,50 @@
+===============================================================================
+LAB NOTEBOOK, DECISION LOG & AI TRANSPARENCY
+Project: NYC Yellow Taxi Take-Home Assignment
+===============================================================================
+
+-------------------------------------------------------------------------------
+1. SEQUENTIAL TRIAL & ERROR LOG (WHAT WORKED VS. WHAT FAILED)
+-------------------------------------------------------------------------------
+[TRIAL 1] Direct Parquet Ingestion across Multi-Year Datasets
+  - What was tried: Attempted to load multi-year TLC Parquet files directly into standard dataframes without altering column structures.
+  - What happened: The run failed immediately due to schema drift across years. Older files like 2019 lacked the airport fee column entirely, while 2021 and 2023 files used conflicting casing conventions like 'Airport_fee' versus 'airport_fee'.
+  - Resolution: Built a defensive schema harmonization layer in schema_map.py that maps column synonyms to a single canonical lowercase format and safely populates missing fields with null values.
+
+[TRIAL 2] Primary Key Deduplication on Derived Trip Attributes
+  - What was tried: Created a composite unique identifier combining vendor IDs, pickup timestamps, pickup/dropoff zones, and fare amounts to filter out duplicate rows.
+  - What happened: This approach turned into a dead end, silently stripping roughly 60,000 completely legitimate trips from large data files. Investigation revealed that the TLC dataset lacks a true primary key; multiple cabs frequently pick up passengers from major transit hubs like JFK at the exact same minute.
+  - Resolution: Abandoned row-level composite key deduplication entirely. Switched to strict exact-row matching and moved our idempotency guarantees to the source_month partition level.
+
+[TRIAL 3] Data Quality Rules: Hard Drops vs. Soft Flags
+  - What was tried: Experimented with different filtering thresholds to separate broken data from messy real-world anomalies.
+  - What happened: Blindly dropping unusual records risked distorting financial and operational trends. We established a strict two-tier framework instead. 
+  - Resolution: Hard drops were enforced exclusively for un-analyzable records—such as missing location IDs, inverted timestamps, or impossible speeds—with every discarded row logged into a dedicated audit queue. Meanwhile, messy but valid financial entries like negative fares or voided payment statuses were retained and marked with boolean flags so analysts wouldn't lose valuable accounting signals.
+
+[TRIAL 4] Exploratory Visualizations & Matplotlib Compatibility
+  - What was tried: Scripted exploratory analysis code to generate a series of static visualization figures across multiple data slices.
+  - What happened: The script crashed during execution with a type error complaining about an unexpected keyword argument 'labels' inside the boxplot function.
+  - Resolution: Tracked the issue down to a recent deprecation change in newer versions of Matplotlib and refactored the plotting code to use explicit axis tick labels instead.
+
+[TRIAL 5] Re-runnability & Production Execution
+  - What was tried: Structured the main execution script to handle command-line overrides for continuous testing.
+  - What happened: Relying entirely on a static YAML configuration file made it cumbersome to test incoming files on the fly during live evaluations.
+  - Resolution: Updated the command-line argument parser in pipeline.py to accept direct file paths and month labels on the fly, making it trivial to process newly dropped files without editing source configurations.
+
+-------------------------------------------------------------------------------
+2. DOMAIN DISAMBIGUATION LOG
+-------------------------------------------------------------------------------
+- RatecodeID Spikes: Investigated unusual fare distribution spikes hovering around $51 to $52. Cross-referencing against the rate code field confirmed these were driven by flat-rate trips to and from JFK airport rather than metering errors or noise.
+- Unknown Borough Buckets: Traced unexpected "Unknown" entries in regional borough groupings back to location IDs 264 and 265 in the official taxi zone lookup table, proving that our spatial joins were functioning correctly against TLC's built-in catch-all zones.
+
+-------------------------------------------------------------------------------
+3. AI TOOL TRANSPARENCY (WHERE HELPED VS. MISLED)
+-------------------------------------------------------------------------------
+- Where AI Helped:
+  * Provided clean boilerplate structures for setting up Pytest fixtures and mock data frames.
+  * Accelerated the generation of repetitive Matplotlib layout configuration code.
+  * Summarised the chats used for the execution of the project into the decision logs
+- Where AI Misled:
+  * Suggested implementing composite primary key row deduplication without warning about multi-trip timestamp collisions at busy transit hubs.
+  
+===============================================================================

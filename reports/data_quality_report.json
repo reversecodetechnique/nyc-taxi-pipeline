@@ -1,0 +1,279 @@
+{
+  "row_count_by_month": {
+    "2019-01": 7696617,
+    "2023-01": 3066766,
+    "2021-07": 2821746
+  },
+  "total_rows": 13585129,
+  "schema_harmonization_notes": [],
+  "nulls": {
+    "columns_with_nulls": {
+      "airport_fee": 7899016,
+      "congestion_surcharge": 5087286,
+      "passenger_count": 231071,
+      "store_and_fwd_flag": 231071,
+      "RatecodeID": 231071
+    },
+    "total_null_cells": 13679515
+  },
+  "duplicates": {
+    "duplicate_row_count": 364,
+    "key_columns_used": [
+      "VendorID",
+      "pickup_datetime",
+      "dropoff_datetime",
+      "PULocationID",
+      "DOLocationID",
+      "trip_distance",
+      "fare_amount"
+    ],
+    "examples": [
+      {
+        "VendorID": 1,
+        "pickup_datetime": "2019-01-08 18:06:54",
+        "dropoff_datetime": "2019-01-08 18:12:40",
+        "PULocationID": 237,
+        "DOLocationID": 236,
+        "trip_distance": 1.0,
+        "fare_amount": 6.0
+      },
+      {
+        "VendorID": 1,
+        "pickup_datetime": "2019-01-08 18:06:54",
+        "dropoff_datetime": "2019-01-08 18:12:40",
+        "PULocationID": 237,
+        "DOLocationID": 236,
+        "trip_distance": 1.0,
+        "fare_amount": 6.0
+      },
+      {
+        "VendorID": 1,
+        "pickup_datetime": "2019-01-15 14:17:29",
+        "dropoff_datetime": "2019-01-15 14:26:01",
+        "PULocationID": 237,
+        "DOLocationID": 262,
+        "trip_distance": 1.0,
+        "fare_amount": 7.0
+      },
+      {
+        "VendorID": 1,
+        "pickup_datetime": "2019-01-15 14:17:29",
+        "dropoff_datetime": "2019-01-15 14:26:01",
+        "PULocationID": 237,
+        "DOLocationID": 262,
+        "trip_distance": 1.0,
+        "fare_amount": 7.0
+      },
+      {
+        "VendorID": 1,
+        "pickup_datetime": "2019-01-20 23:02:29",
+        "dropoff_datetime": "2019-01-20 23:07:01",
+        "PULocationID": 140,
+        "DOLocationID": 237,
+        "trip_distance": 0.6,
+        "fare_amount": 5.0
+      }
+    ]
+  },
+  "referential_integrity": {
+    "invalid_PULocationID_count": 0,
+    "invalid_DOLocationID_count": 0,
+    "examples_PU": [],
+    "examples_DO": []
+  },
+  "out_of_range": {
+    "negative_trip_distance": {
+      "count": 0,
+      "examples": []
+    },
+    "implausible_trip_distance": {
+      "count": 434,
+      "examples": [
+        {
+          "trip_distance": 128.73,
+          "source_month": "2019-01"
+        },
+        {
+          "trip_distance": 119.8,
+          "source_month": "2019-01"
+        },
+        {
+          "trip_distance": 113.71,
+          "source_month": "2019-01"
+        },
+        {
+          "trip_distance": 142.88,
+          "source_month": "2019-01"
+        },
+        {
+          "trip_distance": 108.5,
+          "source_month": "2019-01"
+        }
+      ]
+    },
+    "negative_fare_amount": {
+      "count": 45436,
+      "examples": [
+        {
+          "fare_amount": -2.5,
+          "payment_type": 3,
+          "source_month": "2019-01"
+        },
+        {
+          "fare_amount": -19.0,
+          "payment_type": 4,
+          "source_month": "2019-01"
+        },
+        {
+          "fare_amount": -8.5,
+          "payment_type": 4,
+          "source_month": "2019-01"
+        },
+        {
+          "fare_amount": -2.5,
+          "payment_type": 4,
+          "source_month": "2019-01"
+        },
+        {
+          "fare_amount": -3.0,
+          "payment_type": 4,
+          "source_month": "2019-01"
+        }
+      ]
+    },
+    "implausible_fare_amount": {
+      "count": 21,
+      "examples": [
+        {
+          "fare_amount": 18477.08,
+          "source_month": "2019-01"
+        },
+        {
+          "fare_amount": 17242.81,
+          "source_month": "2019-01"
+        },
+        {
+          "fare_amount": 25356.38,
+          "source_month": "2019-01"
+        },
+        {
+          "fare_amount": 6666.65,
+          "source_month": "2019-01"
+        },
+        {
+          "fare_amount": 31107.91,
+          "source_month": "2019-01"
+        }
+      ]
+    },
+    "out_of_range_passenger_count": {
+      "count": 16,
+      "examples": [
+        {
+          "passenger_count": 9,
+          "source_month": "2019-01"
+        },
+        {
+          "passenger_count": 9,
+          "source_month": "2019-01"
+        },
+        {
+          "passenger_count": 9,
+          "source_month": "2019-01"
+        },
+        {
+          "passenger_count": 9,
+          "source_month": "2019-01"
+        },
+        {
+          "passenger_count": 9,
+          "source_month": "2019-01"
+        }
+      ]
+    }
+  },
+  "temporal": {
+    "dropoff_before_pickup_count": 2024,
+    "examples_dropoff_before_pickup": [
+      {
+        "pickup_datetime": "2019-01-06 15:15:08",
+        "dropoff_datetime": "2018-11-09 02:34:38",
+        "source_month": "2019-01"
+      },
+      {
+        "pickup_datetime": "2019-01-13 15:15:27",
+        "dropoff_datetime": "2018-12-25 07:37:43",
+        "source_month": "2019-01"
+      },
+      {
+        "pickup_datetime": "2019-01-20 15:15:30",
+        "dropoff_datetime": "2019-01-18 15:57:16",
+        "source_month": "2019-01"
+      },
+      {
+        "pickup_datetime": "2019-01-22 16:34:14",
+        "dropoff_datetime": "2019-01-22 16:33:14",
+        "source_month": "2019-01"
+      },
+      {
+        "pickup_datetime": "2021-07-07 09:47:39",
+        "dropoff_datetime": "2021-07-05 19:02:15",
+        "source_month": "2021-07"
+      }
+    ],
+    "zero_or_near_zero_duration_count": 10392,
+    "duration_over_max_hours_count": 29095,
+    "examples_too_long": [
+      {
+        "pickup_datetime": "2018-12-31 17:22:55",
+        "dropoff_datetime": "2019-01-01 16:57:23",
+        "source_month": "2019-01"
+      },
+      {
+        "pickup_datetime": "2019-01-01 00:53:39",
+        "dropoff_datetime": "2019-01-02 00:51:48",
+        "source_month": "2019-01"
+      },
+      {
+        "pickup_datetime": "2019-01-01 00:27:35",
+        "dropoff_datetime": "2019-01-02 00:03:49",
+        "source_month": "2019-01"
+      },
+      {
+        "pickup_datetime": "2019-01-01 00:45:54",
+        "dropoff_datetime": "2019-01-02 00:42:33",
+        "source_month": "2019-01"
+      },
+      {
+        "pickup_datetime": "2019-01-01 00:46:37",
+        "dropoff_datetime": "2019-01-02 00:29:38",
+        "source_month": "2019-01"
+      }
+    ]
+  },
+  "speed_outliers": {
+    "implausible_speed_count": 12002,
+    "examples": [
+      {
+        "_speed": 334.7368421052631,
+        "source_month": "2019-01"
+      },
+      {
+        "_speed": 336.3934426229508,
+        "source_month": "2019-01"
+      },
+      {
+        "_speed": 176.89655172413794,
+        "source_month": "2019-01"
+      },
+      {
+        "_speed": 1426.1538461538464,
+        "source_month": "2019-01"
+      },
+      {
+        "_speed": 582.0,
+        "source_month": "2019-01"
+      }
+    ]
+  }
+}
