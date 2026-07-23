@@ -5,6 +5,8 @@ yellow-taxi trip data (which have drifting schemas across years), profiles
 data quality with evidence, cleans the data with a full drop log, and
 produces an analysis-ready output table joined to taxi zones.
 
+# The parquet file has not been added since it crosses the 100 MB limit on Github: you may run the pipeline yourself in order to view the cleaned output
+
 ## Setup
 
 ```bash
